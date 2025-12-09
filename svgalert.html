@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG Alert Overlay</title>
+  <link rel="stylesheet" href="svgalert.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SVG health overlays</p>
+        <h1>Click statuses, paint the diagram.</h1>
+        <p class="lede">Load any network diagram where components have an <code>id</code> or <code>data-name</code>, then blink or apply statuses directly on the shapes.</p>
+      </div>
+      <div class="actions">
+        <label class="file-button">
+          <input type="file" id="svg-upload" accept=".svg" aria-label="Upload custom SVG">
+          <span>Upload SVG</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="diagram-panel">
+        <div class="status-picker" role="group" aria-label="Pick a status">
+          <button class="status-swatch" data-status="ok"><span class="swatch swatch--ok"></span>OK</button>
+          <button class="status-swatch" data-status="warn"><span class="swatch swatch--warn"></span>Warn</button>
+          <button class="status-swatch" data-status="critical"><span class="swatch swatch--critical"></span>Critical</button>
+          <button class="status-swatch" data-status="offline"><span class="swatch swatch--offline"></span>Offline</button>
+          <button class="status-swatch" data-status="clear"><span class="swatch swatch--clear"></span>Clear</button>
+          <button class="status-swatch ghost" id="clear-all"><span class="swatch swatch--clear"></span>Clear All</button>
+          <div class="zoom-controls">
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+        <div class="diagram-shell" id="diagram-shell">
+          <div id="svg-host"></div>
+        </div>
+      </section>
+
+      <aside class="inventory-shell">
+        <div class="inventory__header">
+          <span class="inventory__title">Components</span>
+          <span class="pill pill--small">click to blink</span>
+        </div>
+        <div id="inventory" class="inventory__list" aria-label="Inventory list"></div>
+      </aside>
+    </main>
+  </div>
+  <script src="svgalert.js"></script>
+</body>
+</html>

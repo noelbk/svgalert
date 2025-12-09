@@ -1,0 +1,138 @@
+<svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg" aria-label="Datacenter diagram">
+  <defs>
+    <linearGradient id="wire" x1="0%" x2="100%" y1="0%" y2="0%">
+      <stop stop-color="#3a4765" offset="0%"/>
+      <stop stop-color="#5f7ab8" offset="100%"/>
+    </linearGradient>
+    <linearGradient id="rack" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop stop-color="#141c2e" offset="0%"/>
+      <stop stop-color="#0d1320" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="1060" height="580" rx="18" fill="#0c111b" stroke="#1f2a3f" stroke-width="2"/>
+  <text x="50" y="60" fill="#6f7d99" font-family="SF Mono, monospace" font-size="13">DC-1 / POD A</text>
+
+  <!-- Edge / DMZ -->
+  <g data-name="edge-fw">
+    <rect x="70" y="100" width="150" height="90" rx="12" fill="#16233a" stroke="#2b3b5c"/>
+    <path d="M105 155 l25 -35 l25 35 l-25 35 z" fill="none" stroke="#6e8adb"/>
+    <text x="145" y="155" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">edge-fw</text>
+  </g>
+  <g data-name="dmz-lb">
+    <rect x="260" y="100" width="160" height="90" rx="12" fill="#16233a" stroke="#2b3b5c"/>
+    <circle cx="295" cy="145" r="16" fill="none" stroke="#6e8adb"/>
+    <circle cx="335" cy="145" r="16" fill="none" stroke="#6e8adb"/>
+    <circle cx="375" cy="145" r="16" fill="none" stroke="#6e8adb"/>
+    <text x="340" y="155" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">dmz-lb</text>
+  </g>
+  <g stroke="url(#wire)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M220 145 L260 145"/>
+    <path d="M420 145 L470 145"/>
+  </g>
+  <g stroke="#1f2a3f" stroke-width="2">
+    <path d="M220 150 L260 150"/>
+    <path d="M420 150 L470 150"/>
+  </g>
+
+  <!-- Core -->
+  <g data-name="core-switch-a">
+    <rect x="470" y="80" width="140" height="70" rx="10" fill="#142036" stroke="#2b3b5c"/>
+    <text x="540" y="122" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">core-switch-a</text>
+  </g>
+  <g data-name="core-switch-b">
+    <rect x="650" y="80" width="140" height="70" rx="10" fill="#142036" stroke="#2b3b5c"/>
+    <text x="720" y="122" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">core-switch-b</text>
+  </g>
+  <g stroke="url(#wire)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M530 150 L530 210"/>
+    <path d="M710 150 L710 210"/>
+    <path d="M610 115 L650 115"/>
+  </g>
+  <g stroke="#1f2a3f" stroke-width="2">
+    <path d="M610 120 L650 120"/>
+  </g>
+
+  <!-- Aggregation -->
+  <g data-name="agg-switch-1">
+    <rect x="470" y="210" width="150" height="70" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="545" y="252" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">agg-switch-1</text>
+  </g>
+  <g data-name="agg-switch-2">
+    <rect x="650" y="210" width="150" height="70" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="725" y="252" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">agg-switch-2</text>
+  </g>
+  <g stroke="url(#wire)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M545 280 L545 330"/>
+    <path d="M725 280 L725 330"/>
+    <path d="M545 280 C545 300 575 305 610 305 C645 305 675 300 675 280"/>
+  </g>
+  <g stroke="#1f2a3f" stroke-width="2">
+    <path d="M545 285 C545 305 575 310 610 310 C645 310 675 305 675 285"/>
+  </g>
+
+  <!-- Racks / compute -->
+  <g data-name="app-cluster">
+    <rect x="140" y="310" width="260" height="220" rx="16" fill="url(#rack)" stroke="#263552"/>
+    <text x="270" y="338" text-anchor="middle" fill="#8ba8ff" font-family="SF Mono, monospace" font-size="12">app-cluster</text>
+    <rect x="170" y="360" width="90" height="60" rx="8" fill="#111827" stroke="#2b3b5c"/>
+    <rect x="270" y="360" width="90" height="60" rx="8" fill="#111827" stroke="#2b3b5c"/>
+    <rect x="170" y="440" width="90" height="60" rx="8" fill="#111827" stroke="#2b3b5c"/>
+    <rect x="270" y="440" width="90" height="60" rx="8" fill="#111827" stroke="#2b3b5c"/>
+  </g>
+  <g data-name="api-01">
+    <rect x="178" y="368" width="74" height="44" rx="6" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="215" y="395" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="11">api-01</text>
+  </g>
+  <g data-name="api-02">
+    <rect x="278" y="368" width="74" height="44" rx="6" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="315" y="395" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="11">api-02</text>
+  </g>
+  <g data-name="monitoring">
+    <rect x="178" y="448" width="74" height="44" rx="6" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="215" y="475" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="11">monitoring</text>
+  </g>
+  <g data-name="kafka">
+    <rect x="278" y="448" width="74" height="44" rx="6" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="315" y="475" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="11">kafka</text>
+  </g>
+
+  <!-- Cables from aggregation to compute -->
+  <g stroke="url(#wire)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.75">
+    <path d="M545 330 C470 360 380 350 310 370"/>
+    <path d="M725 330 C640 360 560 385 400 410"/>
+  </g>
+
+  <!-- Data services -->
+  <g data-name="redis">
+    <rect x="500" y="390" width="120" height="70" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="560" y="432" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">redis</text>
+  </g>
+  <g data-name="storage-san">
+    <rect x="500" y="490" width="120" height="70" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="560" y="532" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">storage-san</text>
+  </g>
+
+  <g data-name="db-primary">
+    <rect x="700" y="380" width="150" height="80" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="775" y="430" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">db-primary</text>
+  </g>
+  <g data-name="db-replica">
+    <rect x="900" y="380" width="150" height="80" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="975" y="430" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">db-replica</text>
+  </g>
+
+  <g stroke="url(#wire)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M620 425 L700 425"/>
+    <path d="M850 425 L900 425"/>
+    <path d="M620 515 L775 515"/>
+  </g>
+
+  <!-- Services -->
+  <g data-name="jump-host">
+    <rect x="860" y="250" width="150" height="70" rx="10" fill="#16233a" stroke="#2b3b5c"/>
+    <text x="935" y="292" text-anchor="middle" fill="#dfe8ff" font-family="SF Mono, monospace" font-size="12">jump-host</text>
+  </g>
+  <g stroke="url(#wire)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.75">
+    <path d="M725 280 C780 270 830 270 860 285"/>
+  </g>
+</svg>
